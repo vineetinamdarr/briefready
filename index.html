@@ -98,6 +98,35 @@ tailwind.config = { theme: { extend: {
   .panel-in { animation:panelIn .5s cubic-bezier(.2,.8,.2,1); }
   @keyframes panelIn { from { opacity:0; transform:translateY(16px) scale(.99); filter:blur(5px); } to { opacity:1; transform:none; filter:none; } }
   @media (prefers-reduced-motion:reduce) { .panel-in,.tab-ind { animation:none; transition:none; } }
+
+  /* ---- print sign-off sheet ---- */
+  #printSheet { display:none; }
+  @page { margin: 16mm; }
+  @media print {
+    html, body { background:#ffffff !important; background-image:none !important; color:#111827 !important; margin:0 !important; padding:0 !important; }
+    #intro, #bg, .orb, header, main, #toast { display:none !important; }
+    #printSheet { display:block !important; max-width:820px; margin:0 auto; padding:0; font-family:"Instrument Sans",system-ui,sans-serif; color:#111827; line-height:1.5; background:#ffffff; }
+    #printSheet h1 { font-size:22px; font-weight:700; margin:0 0 4px; color:#0f172a; }
+    #printSheet .ps-meta { font-size:12px; color:#475569; margin-bottom:18px; border-bottom:2px solid #0f172a; padding-bottom:10px; }
+    #printSheet .ps-sec { break-inside:avoid; page-break-inside:avoid; margin-bottom:14px; }
+    #printSheet h2 { font-size:14px; font-weight:700; margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid #cbd5e1; color:#0f172a; text-transform:uppercase; letter-spacing:.04em; break-after:avoid; page-break-after:avoid; }
+    #printSheet ul, #printSheet ol { margin:6px 0 10px 20px; padding:0; }
+    #printSheet li { margin-bottom:6px; font-size:13.5px; }
+    #printSheet .ps-chk { list-style:none; margin-left:0; padding-left:0; }
+    #printSheet .ps-chk li { display:block; padding-left:1.5em; text-indent:-1.5em; }
+    #printSheet .ps-chk-box { display:inline-block; width:1.5em; text-indent:0; font-size:15px; line-height:1.3; color:#0f172a; vertical-align:baseline; }
+    #printSheet blockquote { margin:3px 0 0; font-family:"Newsreader",Georgia,serif; font-style:italic; color:#334155; font-size:13px; }
+    #printSheet .ps-box { border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#f8fafc; margin-bottom:10px; font-size:13.5px; break-inside:avoid; }
+    #printSheet .ps-warn { border-left:4px solid #d97706; background:#fffbeb; padding:8px 12px; margin-bottom:8px; font-size:13px; break-inside:avoid; }
+    #printSheet .ps-badge { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:1px 6px; border-radius:4px; margin-right:6px; border:1px solid #d97706; color:#92400e; background:#fef3c7; }
+    #printSheet .ps-badge-high { border-color:#e11d48; color:#9f1239; background:#ffe4e6; }
+    #printSheet .ps-oos { border-left:4px solid #e11d48; background:#fff1f2; padding:8px 12px; margin-bottom:8px; font-size:13px; break-inside:avoid; }
+    #printSheet .ps-diff { border-left:4px solid #059669; background:#ecfdf5; padding:8px 12px; margin-bottom:8px; font-size:13px; break-inside:avoid; }
+    #printSheet .ps-sign { margin-top:18px; border:1px solid #94a3b8; border-radius:6px; padding:16px; break-inside:avoid; page-break-inside:avoid; }
+    #printSheet .ps-lines { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
+    #printSheet .ps-line { border-top:1px solid #334155; padding-top:6px; font-size:12px; color:#475569; }
+  }
+
   /* ---- signal intro ---- */
   html.lock { overflow:hidden; }
   #intro { position:fixed; inset:0; z-index:100; display:grid; place-content:center; text-align:center; background:radial-gradient(900px 520px at 50% 45%,#17276f 0%,#070f2c 72%); transition:opacity .8s ease,filter .8s ease,transform .8s ease; cursor:pointer; }
@@ -157,14 +186,34 @@ tailwind.config = { theme: { extend: {
     <div id="statsBar" class="glass border border-rule rounded-xl p-4"></div>
 
     <div class="mt-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 items-start">
-      <aside class="lg:sticky lg:top-4 glass border border-rule rounded-xl" aria-labelledby="origTitle">
-        <div class="px-4 pt-4 flex items-baseline justify-between gap-3">
-          <h2 id="origTitle" class="font-semibold">The client&rsquo;s words</h2>
-          <p class="text-xs text-mute flex gap-3"><span><mark class="hl hl-confirmed">clear</mark></span><span><mark class="hl hl-unclear">vague</mark></span></p>
-        </div>
-        <div id="original" class="px-4 py-3 font-serif text-[18px] leading-[1.7] whitespace-pre-wrap break-words max-h-[55vh] overflow-auto"></div>
-        <p class="px-4 pb-3 text-xs text-mute">Select a highlight to see its review.</p>
-      </aside>
+      <div class="lg:sticky lg:top-4 space-y-4">
+        <aside class="glass border border-rule rounded-xl" aria-labelledby="origTitle">
+          <div class="px-4 pt-4 flex items-baseline justify-between gap-3">
+            <h2 id="origTitle" class="font-semibold">The client&rsquo;s words</h2>
+            <p class="text-xs text-mute flex gap-3"><span><mark class="hl hl-confirmed">clear</mark></span><span><mark class="hl hl-unclear">vague</mark></span></p>
+          </div>
+          <div id="original" class="px-4 py-3 font-serif text-[18px] leading-[1.7] whitespace-pre-wrap break-words max-h-[42vh] overflow-auto"></div>
+          <p class="px-4 pb-3 text-xs text-mute">Select a highlight to see its review.</p>
+        </aside>
+
+        <section class="glass border border-rule rounded-xl p-4" aria-labelledby="replyTitle">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="replyTitle" class="font-semibold text-sm">Client replied? Paste follow-up</h2>
+            <button id="sampleReplyBtn" type="button" class="text-xs text-mute hover:text-ink underline underline-offset-4">Try sample reply</button>
+          </div>
+          <label for="replyInput" class="sr-only">Client follow-up reply</label>
+          <textarea id="replyInput" rows="3" maxlength="10000" class="mt-2.5 w-full border border-rule rounded-lg p-2.5 font-serif text-[16px] leading-relaxed resize-y focus:outline-none focus:border-ink"
+            placeholder="Paste the client&rsquo;s answers to update this brief and track scope changes&hellip;"></textarea>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <button id="reanalyzeBtn" type="button" class="text-sm border border-rule glass rounded-lg px-3.5 py-1.5 hover:border-ink font-semibold inline-flex items-center gap-2">
+              <svg id="replySpinner" class="hidden spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
+              <span id="reanalyzeLabel">Audit client reply</span>
+            </button>
+            <span id="replyStatus" class="text-xs text-mute"></span>
+          </div>
+          <p id="replyError" role="alert" class="hidden mt-2 text-xs bg-gapbg/20 border border-gap/40 text-gap rounded-lg px-2.5 py-1.5"></p>
+        </section>
+      </div>
 
       <div class="min-w-0">
         <div class="sticky top-16 z-20">
@@ -184,6 +233,8 @@ tailwind.config = { theme: { extend: {
     </div>
   </section>
 </main>
+
+<section id="printSheet" aria-hidden="true"></section>
 
 <div id="toast" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 glass border border-rule text-white text-sm rounded-full px-4 py-2 shadow-lg z-40 hidden"></div>
 
@@ -290,7 +341,8 @@ tailwind.config = { theme: { extend: {
     "Please build a 5-page website for Lotus Yoga Studio: Home, Classes, Pricing, About and Contact. We will send all photos and copy by Dec 15. Launch must be on January 10. Keep it clean and easy to use on phones. Budget is $1,200 fixed. Done means the owner can approve each page on staging.",
     "Need an app like Uber but for dog walkers. Make it user friendly and fast, with good design. Can you do it cheap? Want to launch soon."
   ];
-  let state = { raw: "", result: null, tab: "review" };
+  const SAMPLE_REPLY = "We need 5 pages: Home, Menu, Order Online, About, and Contact. We will send all photos and copy by Friday, and launch must be by December 20. Done means we approve the staging link. Also, can you add a customer loyalty points dashboard?";
+  let state = { raw: "", replyDraft: "", result: null, tab: "review" };
   const $ = (id) => document.getElementById(id);
   const h = (tag, attrs = {}, ...kids) => {
     const el = document.createElement(tag);
@@ -306,7 +358,7 @@ tailwind.config = { theme: { extend: {
   const load = () => { try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && typeof s === "object") state = Object.assign(state, s); } catch (e) {} };
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hidden"), 2000); }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hidden"), 2200); }
   async function copy(text, okMsg) {
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
@@ -319,13 +371,14 @@ tailwind.config = { theme: { extend: {
     el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
   }
   const showError = (msg) => { const b = $("errorBox"); b.textContent = msg; b.classList.toggle("hidden", !msg); };
-  const btn = "text-sm border border-rule glass rounded-lg px-3 py-1.5 hover:border-ink font-medium";
+  const showReplyError = (msg) => { const b = $("replyError"); b.textContent = msg; b.classList.toggle("hidden", !msg); };
+  const btn = "text-sm border border-rule glass rounded-lg px-3 py-1.5 hover:border-ink font-medium cursor-pointer";
   const box = "glass border border-rule rounded-xl p-4 sm:p-5";
 
   async function analyze() {
     const raw = $("rawInput").value;
     if (raw.trim().length < 5) return showError("Paste at least one sentence of the client\u2019s request.");
-    showError(""); setBusy(true);
+    showError(""); showReplyError(""); setBusy(true);
     try {
       const res = await fetch(API_BASE + "/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ raw_request: raw }) });
       if (!res.ok) {
@@ -344,11 +397,173 @@ tailwind.config = { theme: { extend: {
     if (b) $("results").classList.add("hidden"); else if (state.result) $("results").classList.remove("hidden");
   }
 
+  async function reanalyze() {
+    if (!state.result) return;
+    const reply = $("replyInput").value;
+    if (reply.trim().length < 3) return showReplyError("Paste at least a short phrase from the client\u2019s reply.");
+    showReplyError(""); setReplyBusy(true);
+    try {
+      const res = await fetch(API_BASE + "/re-analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ previous_result: state.result, client_reply: reply })
+      });
+      if (!res.ok) {
+        let d = ""; try { const j = await res.json(); d = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch (e) {}
+        throw new Error(d || "Server returned " + res.status);
+      }
+      state.result = await res.json();
+      state.replyDraft = reply;
+      state.tab = "review";
+      save();
+      render();
+      toast("Reply audited \u2014 brief updated to v2");
+      $("panel-review").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    } catch (e) {
+      showReplyError("Re-audit failed: " + e.message);
+    } finally {
+      setReplyBusy(false);
+    }
+  }
+  function setReplyBusy(b) {
+    $("reanalyzeBtn").disabled = b;
+    $("replySpinner").classList.toggle("hidden", !b);
+    $("reanalyzeLabel").textContent = b ? "Auditing reply\u2026" : "Audit client reply";
+  }
+
   function render() {
     const r = state.result;
     $("results").classList.toggle("hidden", !r);
     if (!r) return;
+    $("replyStatus").textContent = r.scope_diff ? "Updated to v2" : "";
     renderStats(); renderOriginal(); renderReview(); renderBrief(); renderChecklist(); renderQuestions(); selectTab(state.tab);
+  }
+
+  // ---- Export Sign-Off Pack (Print Sign-Off) ----
+  function buildSignOffData() {
+    const r = state.result;
+    const b = r.draft_brief;
+    const now = new Date().toLocaleString();
+    const unconfirmedFields = [];
+    if (b.project_overview === TBC || !b.project_overview.trim()) unconfirmedFields.push("Project overview: " + TBC);
+    if (!b.confirmed_scope.length || (b.confirmed_scope.length === 1 && b.confirmed_scope[0] === TBC)) {
+      unconfirmedFields.push("Confirmed scope: " + TBC);
+    }
+    if (b.target_timeline.includes(TBC)) unconfirmedFields.push("Target timeline: " + b.target_timeline);
+    if (b.budget_and_constraints.includes(TBC)) unconfirmedFields.push("Budget & constraints: " + b.budget_and_constraints);
+    if (b.content_and_assets.includes(TBC)) unconfirmedFields.push("Content & assets: " + b.content_and_assets);
+    if (b.definition_of_done.includes(TBC)) unconfirmedFields.push("Definition of done: " + b.definition_of_done);
+
+    return {
+      title: b.project_overview && b.project_overview !== TBC ? b.project_overview : "Client Project Scope Sign-Off",
+      timestamp: now,
+      brief: b,
+      confirmed: r.confirmed_requirements || [],
+      feasibility: r.feasibility_warnings || [],
+      unconfirmedFields,
+      missing: r.missing_decisions || [],
+      checklist: r.deliverables_checklist || [],
+      questions: r.client_questions || [],
+      scopeDiff: r.scope_diff || null
+    };
+  }
+
+  function printSignOffPdf() {
+    if (!state.result) return;
+    const d = buildSignOffData();
+    const b = d.brief;
+    const sheet = $("printSheet");
+
+    const editedScope = (b.confirmed_scope || []).filter((s) => s && s !== TBC);
+    const scopeItems = [];
+    if (editedScope.length) {
+      for (const s of editedScope) scopeItems.push(h("li", {}, s));
+    }
+    for (const c of d.confirmed) {
+      scopeItems.push(h("li", {}, h("b", {}, "[" + c.category + "] "), c.summary, h("blockquote", {}, "\u201C" + c.verbatim_quote + "\u201D")));
+    }
+    if (!b.target_timeline.includes(TBC)) scopeItems.push(h("li", {}, h("b", {}, "Target Timeline: "), b.target_timeline));
+    if (!b.budget_and_constraints.includes(TBC)) scopeItems.push(h("li", {}, h("b", {}, "Budget & Constraints: "), b.budget_and_constraints));
+    if (!b.content_and_assets.includes(TBC)) scopeItems.push(h("li", {}, h("b", {}, "Content & Assets: "), b.content_and_assets));
+    if (!b.definition_of_done.includes(TBC)) scopeItems.push(h("li", {}, h("b", {}, "Definition of Done: "), b.definition_of_done));
+
+    const confBlock = scopeItems.length
+      ? h("ul", {}, scopeItems)
+      : h("p", { class: "ps-box" }, "No requirements confirmed yet. Scope remains To be confirmed.");
+
+    const diffNodes = [];
+    if (d.scopeDiff) {
+      const diffItems = [];
+      if (d.scopeDiff.resolved_decisions && d.scopeDiff.resolved_decisions.length) {
+        diffItems.push(h("li", {}, h("b", {}, "Resolved decisions: "), d.scopeDiff.resolved_decisions.join(", ")));
+      }
+      if (d.scopeDiff.new_confirmed && d.scopeDiff.new_confirmed.length) {
+        for (const c of d.scopeDiff.new_confirmed) {
+          diffItems.push(h("li", {}, h("b", {}, "Newly confirmed [" + c.category + "]: "), c.summary + " (\u201C" + c.verbatim_quote + "\u201D)"));
+        }
+      }
+      if (d.scopeDiff.scope_creep_alerts && d.scopeDiff.scope_creep_alerts.length) {
+        for (const a of d.scopeDiff.scope_creep_alerts) {
+          diffItems.push(h("li", {}, h("b", {}, "Scope-creep alert: "), a));
+        }
+      }
+      diffItems.push(h("li", {}, h("b", {}, "Remaining open decisions: "), String(d.scopeDiff.remaining_open_count)));
+      diffNodes.push(
+        h("div", { class: "ps-sec" },
+          h("h2", {}, "Scope Changes (v1 \u2192 v2 Diff)"),
+          h("div", { class: "ps-diff" }, h("ul", { style: "margin:0 0 0 18px" }, diffItems))
+        )
+      );
+    }
+
+    const feasBlock = d.feasibility.length
+      ? h("div", {}, d.feasibility.map((w) => h("div", { class: "ps-warn" },
+          h("div", {},
+            h("span", { class: "ps-badge" + (w.severity === "high" ? " ps-badge-high" : "") }, w.severity),
+            h("b", {}, w.title)),
+          h("div", { style: "margin-top:4px" }, w.reason),
+          h("div", { style: "margin-top:4px" }, h("em", {}, "Suggested tradeoff: "), w.tradeoff_suggestion))))
+      : h("p", { class: "ps-box" }, "No timeline, budget, or asset feasibility mismatches flagged.");
+
+    const oosItems = [
+      ...d.unconfirmedFields.map((f) => h("li", {}, f, " (Excluded until confirmed in writing)")),
+      ...d.missing.map((m) => h("li", {}, h("b", {}, m.topic + " (" + m.status + "): "), m.why_it_matters + " (Excluded until confirmed in writing)"))
+    ];
+    const oosBlock = oosItems.length
+      ? h("div", { class: "ps-oos" }, h("p", { style: "margin:0 0 6px;font-weight:600" }, "Excluded from current scope until confirmed in writing:"), h("ul", { style: "margin:0 0 0 18px" }, oosItems))
+      : h("p", { class: "ps-box" }, "All baseline scope decisions are confirmed.");
+
+    const chkBlock = d.checklist.length
+      ? h("ul", { class: "ps-chk" }, d.checklist.map((it) => h("li", {},
+          h("span", { class: "ps-chk-box", "aria-hidden": "true" }, it.completed ? "\u2611" : "\u2610"),
+          h("span", {}, it.task, " ", h("span", { style: "color:#475569;font-size:12.5px" }, "(From \u201C" + it.source_quote + "\u201D)")))))
+      : h("p", { class: "ps-box" }, "No confirmed deliverables yet.");
+
+    const qBlock = d.questions.length
+      ? h("ol", {}, d.questions.map((q) => h("li", {}, h("b", {}, "[" + q.category + "] "), q.question)))
+      : h("p", { class: "ps-box" }, "No open questions remaining.");
+
+    const signBlock = h("div", { class: "ps-sign" },
+      h("p", { style: "margin:0;font-size:13px" }, "By signing below, the client confirms that Section 1 reflects the agreed scope and acknowledges that Section 3 items are excluded until confirmed in writing."),
+      h("div", { class: "ps-lines" },
+        h("div", { class: "ps-line" }, "Client Name & Title"),
+        h("div", { class: "ps-line" }, "Date"),
+        h("div", { class: "ps-line", style: "grid-column:span 2" }, "Signature / Written Approval Confirmation")
+      )
+    );
+
+    sheet.replaceChildren(
+      h("h1", {}, "BriefReady \u2014 Scope Sign-Off Pack"),
+      h("div", { class: "ps-meta" }, h("div", {}, h("b", {}, "Project: "), d.title), h("div", {}, h("b", {}, "Generated: "), d.timestamp)),
+      h("div", { class: "ps-sec" }, h("h2", {}, "1. Confirmed & Agreed Scope"), confBlock),
+      ...diffNodes,
+      h("div", { class: "ps-sec" }, h("h2", {}, "2. Feasibility & Constraint Notes"), feasBlock),
+      h("div", { class: "ps-sec" }, h("h2", {}, "3. Explicitly Unconfirmed / Out-of-Scope Items"), oosBlock),
+      h("div", { class: "ps-sec" }, h("h2", {}, "4. Deliverables Checklist"), chkBlock),
+      h("div", { class: "ps-sec" }, h("h2", {}, "5. Open Questions Requiring Client Confirmation"), qBlock),
+      h("div", { class: "ps-sec" }, h("h2", {}, "6. Client Sign-Off"), signBlock)
+    );
+    window.print();
   }
 
   function renderStats() {
@@ -356,9 +571,12 @@ tailwind.config = { theme: { extend: {
     const seg = (n, c) => n ? h("div", { class: c, style: "width:" + (n / total * 100) + "%" }) : null;
     const key = (n, label, c) => h("span", { class: "flex items-center gap-1.5" }, h("span", { class: "w-2.5 h-2.5 rounded-sm " + c }), h("b", {}, String(n)), label);
     $("statsBar").replaceChildren(
-      h("div", { class: "flex flex-wrap items-baseline justify-between gap-2" },
-        h("h2", { class: "font-semibold" }, s.confirmed_count + " of " + total + " points are firm enough to build from"),
-        s.unverified_claims_blocked ? h("span", { class: "text-sm text-mute" }, s.unverified_claims_blocked + " unsupported claim" + (s.unverified_claims_blocked === 1 ? "" : "s") + " removed") : null),
+      h("div", { class: "flex flex-wrap items-center justify-between gap-3" },
+        h("div", { class: "flex flex-wrap items-baseline gap-3" },
+          h("h2", { class: "font-semibold" }, s.confirmed_count + " of " + total + " points are firm enough to build from"),
+          s.unverified_claims_blocked ? h("span", { class: "text-sm text-mute" }, s.unverified_claims_blocked + " unsupported claim" + (s.unverified_claims_blocked === 1 ? "" : "s") + " removed") : null),
+        h("div", { class: "flex flex-wrap items-center gap-2" },
+          h("button", { type: "button", class: btn, onclick: printSignOffPdf }, "Print Sign-Off"))),
       h("div", { class: "mt-3 flex h-3 rounded-full overflow-hidden bg-ground", role: "img", "aria-label": s.confirmed_count + " confirmed, " + s.unclear_count + " unclear, " + s.missing_count + " missing" },
         seg(s.confirmed_count, "gr-ok"), seg(s.unclear_count, "gr-warn"), seg(s.missing_count, "gr-gap")),
       h("div", { class: "mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" },
@@ -390,22 +608,116 @@ tailwind.config = { theme: { extend: {
   }
   const findBtn = (ref) => h("button", { class: "mt-2 text-sm font-medium text-ink underline underline-offset-4 hover:no-underline", onclick: () => pulse("mark-" + ref) }, "Find in request");
 
+  function addTradeoffQuestion(w, buttonEl) {
+    const qs = state.result.client_questions;
+    const exists = qs.some((q) => q.question.trim().toLowerCase() === w.tradeoff_suggestion.trim().toLowerCase());
+    if (!exists) {
+      qs.push({ priority: qs.length + 1, category: "Scope", question: w.tradeoff_suggestion });
+      save();
+      renderQuestions();
+    }
+    if (buttonEl) {
+      buttonEl.textContent = "Added to client questions";
+      buttonEl.disabled = true;
+      buttonEl.classList.add("opacity-60");
+    }
+    toast("Tradeoff question added to client list");
+  }
+
+  function renderFeasibilityCard(warnings) {
+    if (!warnings || !warnings.length) return null;
+    const items = warnings.map((w) => {
+      const isHigh = w.severity === "high";
+      const badgeCls = isHigh ? "bg-gapbg/20 text-gap border-gap/40" : "bg-warnbg/20 text-warn border-warn/40";
+      const railCls = isHigh ? "rail-gap" : "rail-warn";
+      const alreadyAdded = state.result.client_questions.some((q) => q.question.trim().toLowerCase() === w.tradeoff_suggestion.trim().toLowerCase());
+      const addBtn = h("button", {
+        type: "button",
+        disabled: alreadyAdded,
+        class: "mt-2.5 text-xs border border-rule glass rounded-lg px-3 py-1.5 hover:border-ink font-medium cursor-pointer" + (alreadyAdded ? " opacity-60" : ""),
+        onclick: (e) => addTradeoffQuestion(w, e.currentTarget)
+      }, alreadyAdded ? "Added to client questions" : "Add tradeoff question to client list");
+      return h("article", { class: railCls + " bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "flex flex-wrap items-center gap-2" },
+          h("span", { class: "text-[11px] font-bold uppercase tracking-wider rounded-full border px-2 py-0.5 " + badgeCls }, w.severity),
+          h("b", { class: "text-sm sm:text-base" }, w.title)),
+        h("p", { class: "mt-1 text-sm text-mute" }, w.reason),
+        h("p", { class: "mt-1.5 text-sm" }, h("b", {}, "Suggested tradeoff: "), w.tradeoff_suggestion),
+        addBtn);
+    });
+    return h("section", { class: box + " mb-4 border-warn/40" },
+      h("h3", { class: "font-semibold flex items-center gap-2 text-warn" },
+        "Scope & Feasibility Reality Check",
+        h("span", { class: "text-sm font-medium rounded-full px-2 py-0.5 bg-warnbg/20 text-warn" }, String(warnings.length))),
+      h("div", { class: "mt-3 space-y-3" }, items));
+  }
+
+  function renderScopeDiffCard(diff) {
+    if (!diff) return null;
+    const sections = [];
+    if (diff.resolved_decisions && diff.resolved_decisions.length) {
+      sections.push(h("div", { class: "rail-ok bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "text-xs font-semibold uppercase tracking-wider text-ok" }, "Resolved \u201CTo be confirmed\u201D decisions"),
+        h("ul", { class: "mt-1.5 list-disc list-inside text-sm space-y-0.5" }, diff.resolved_decisions.map((d) => h("li", {}, d)))));
+    }
+    if (diff.new_confirmed && diff.new_confirmed.length) {
+      sections.push(h("div", { class: "rail-ok bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "text-xs font-semibold uppercase tracking-wider text-ok" }, "Newly confirmed from reply"),
+        h("ul", { class: "mt-1.5 space-y-1.5 text-sm" }, diff.new_confirmed.map((c) => h("li", {}, h("b", {}, "[" + c.category + "] "), c.summary, " ", h("span", { class: "font-serif text-mute" }, "(\u201C" + c.verbatim_quote + "\u201D)"))))));
+    }
+    if (diff.new_unclear && diff.new_unclear.length) {
+      sections.push(h("div", { class: "rail-warn bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "text-xs font-semibold uppercase tracking-wider text-warn" }, "New unclear phrases in reply"),
+        h("ul", { class: "mt-1.5 space-y-1 text-sm" }, diff.new_unclear.map((u) => h("li", {}, h("span", { class: "font-serif" }, "\u201C" + u.phrase + "\u201D"), " \u2014 ", u.clarification_needed)))));
+    }
+    if (diff.scope_creep_alerts && diff.scope_creep_alerts.length) {
+      sections.push(h("div", { class: "rail-gap bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "text-xs font-semibold uppercase tracking-wider text-gap" }, "Scope-creep alerts"),
+        h("ul", { class: "mt-1.5 list-disc list-inside text-sm space-y-0.5" }, diff.scope_creep_alerts.map((a) => h("li", {}, a)))));
+    }
+    if (!sections.length) {
+      sections.push(h("p", { class: "text-sm text-mute" }, "The client\u2019s reply did not introduce new confirmed facts or resolve open decisions."));
+    }
+    return h("section", { class: box + " mb-4 border-ok/40" },
+      h("div", { class: "flex flex-wrap items-center justify-between gap-2" },
+        h("h3", { class: "font-semibold text-ok" }, "v1 \u2192 v2 Scope Diff Summary"),
+        h("span", { class: "text-xs text-mute" }, diff.remaining_open_count + " open decision" + (diff.remaining_open_count === 1 ? "" : "s") + " remaining")),
+      h("div", { class: "mt-3 space-y-3" }, sections));
+  }
+
   function renderReview() {
     const r = state.result;
-    const conf = r.confirmed_requirements.map((c, i) => h("article", { id: "item-c" + i, class: "rail-ok bg-white/5 rounded-r-lg p-3 pl-4" },
-      h("div", { class: "text-sm font-semibold text-ok" }, c.category), h("p", { class: "mt-0.5" }, c.summary),
-      h("blockquote", { class: "mt-2 font-serif text-[17px] text-mute" }, "\u201C" + c.verbatim_quote + "\u201D"), findBtn("c" + i)));
-    const unc = r.unclear_wording.map((u, i) => h("article", { id: "item-u" + i, class: "rail-warn bg-white/5 rounded-r-lg p-3 pl-4" },
-      h("div", { class: "font-serif text-[17px]" }, "\u201C" + u.phrase + "\u201D"),
-      h("p", { class: "mt-1 text-sm" }, h("b", {}, "Risk: "), u.risk_reason),
-      h("p", { class: "mt-1 text-sm" }, h("b", {}, "Decide: "), u.clarification_needed), findBtn("u" + i)));
+    const raw = r.original_request;
+    const conf = r.confirmed_requirements.map((c, i) => {
+      const inOriginal = raw.indexOf(c.verbatim_quote) >= 0;
+      return h("article", { id: "item-c" + i, class: "rail-ok bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "text-sm font-semibold text-ok" }, c.category), h("p", { class: "mt-0.5" }, c.summary),
+        h("blockquote", { class: "mt-2 font-serif text-[17px] text-mute" }, "\u201C" + c.verbatim_quote + "\u201D"),
+        inOriginal ? findBtn("c" + i) : h("span", { class: "mt-1.5 inline-block text-xs text-mute" }, "From client follow-up reply"));
+    });
+    const unc = r.unclear_wording.map((u, i) => {
+      const inOriginal = raw.indexOf(u.phrase) >= 0;
+      return h("article", { id: "item-u" + i, class: "rail-warn bg-white/5 rounded-r-lg p-3 pl-4" },
+        h("div", { class: "font-serif text-[17px]" }, "\u201C" + u.phrase + "\u201D"),
+        h("p", { class: "mt-1 text-sm" }, h("b", {}, "Risk: "), u.risk_reason),
+        h("p", { class: "mt-1 text-sm" }, h("b", {}, "Decide: "), u.clarification_needed),
+        inOriginal ? findBtn("u" + i) : h("span", { class: "mt-1.5 inline-block text-xs text-mute" }, "From client follow-up reply"));
+    });
     const mis = r.missing_decisions.map((m) => h("article", { class: "rail-gap bg-white/5 rounded-r-lg p-3 pl-4" },
       h("div", { class: "flex flex-wrap items-center gap-2" }, h("b", {}, m.topic), h("span", { class: "text-xs rounded-full glass border border-gap/40 text-gap px-2 py-0.5" }, m.status)),
       h("p", { class: "mt-1 text-sm" }, m.why_it_matters)));
-    $("panel-review").replaceChildren(
+
+    const nodes = [];
+    const diffCard = renderScopeDiffCard(r.scope_diff);
+    if (diffCard) nodes.push(diffCard);
+    const feasCard = renderFeasibilityCard(r.feasibility_warnings);
+    if (feasCard) nodes.push(feasCard);
+    nodes.push(
       group("Confirmed", conf.length, "bg-okbg/20 text-ok", conf, "Nothing here is specific enough to confirm. Start with the client questions."),
       group("Unclear wording", unc.length, "bg-warnbg/20 text-warn", unc, "No vague wording found."),
-      group("Missing decisions", mis.length, "bg-gapbg/20 text-gap", mis, "No gaps found."));
+      group("Missing decisions", mis.length, "bg-gapbg/20 text-gap", mis, "No gaps found.")
+    );
+    $("panel-review").replaceChildren(...nodes);
   }
 
   const BRIEF_FIELDS = [["project_overview", "Project overview"], ["confirmed_scope", "Confirmed scope (one item per line)"], ["target_timeline", "Target timeline"],
@@ -419,7 +731,8 @@ tailwind.config = { theme: { extend: {
     const wrap = h("div", { class: box },
       h("div", { class: "flex flex-wrap items-start justify-between gap-2" },
         h("div", {}, h("h3", { class: "font-semibold" }, "Draft brief"), h("p", { class: "text-sm text-mute" }, "Built only from confirmed facts. Dashed fields are still open. Edit anything.")),
-        h("button", { class: btn, onclick: () => copy(briefToText(), "Brief copied") }, "Copy brief")));
+        h("div", { class: "flex flex-wrap gap-2" },
+          h("button", { class: btn, onclick: () => copy(briefToText(), "Brief copied") }, "Copy brief"))));
     for (const [k, label] of BRIEF_FIELDS) {
       const isList = Array.isArray(b[k]);
       const ta = h("textarea", { id: "brief-" + k, rows: "2", class: "mt-1 w-full border border-rule rounded-lg p-2.5 leading-relaxed" });
@@ -500,11 +813,18 @@ tailwind.config = { theme: { extend: {
   input.addEventListener("input", () => { count(); state.raw = input.value; save(); });
   input.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyze(); });
   $("analyzeBtn").addEventListener("click", analyze);
+
+  const replyInput = $("replyInput");
+  replyInput.addEventListener("input", () => { state.replyDraft = replyInput.value; save(); });
+  $("sampleReplyBtn").addEventListener("click", () => { replyInput.value = SAMPLE_REPLY; state.replyDraft = SAMPLE_REPLY; save(); replyInput.focus(); });
+  $("reanalyzeBtn").addEventListener("click", reanalyze);
+
   document.querySelectorAll(".preset").forEach((b) => b.addEventListener("click", () => { input.value = PRESETS[+b.dataset.i]; count(); state.raw = input.value; save(); input.focus(); }));
   document.addEventListener("briefready:reset", () => {
-    state = { raw: "", result: null, tab: "review" }; input.value = ""; count(); showError(""); save(); render();
+    state = { raw: "", replyDraft: "", result: null, tab: "review" };
+    input.value = ""; replyInput.value = ""; count(); showError(""); showReplyError(""); save(); render();
   });
-  load(); input.value = state.raw || ""; count(); render();
+  load(); input.value = state.raw || ""; replyInput.value = state.replyDraft || ""; count(); render();
 })();
 </script>
 </body>
