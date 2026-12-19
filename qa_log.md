@@ -233,10 +233,10 @@ These are potential improvements rather than confirmed critical defects.
 
 | Test Case | Screenshot Evidence |
 |---|---|
-| TC-09 | [Vague Design Requirements](qa-evidence/TC-09-vague-design.webp) |
-| TC-10 | [Unrealistic Budget and Deadline](qa-evidence/TC-10-feasibility-check.webp) |
-| TC-11 | [Detailed E-commerce Requirements](qa-evidence/TC-11-detailed-ecommerce.webp) |
-| TC-12 | [Meaningless Input](qa-evidence/TC-12-meaningless-input.webp) |
+| TC-09 | [Vague Design Requirements](qa-evidence/TC-09-vague-design.webp.webp) |
+| TC-10 | [Unrealistic Budget and Deadline](qa-evidence/TC-10-feasibility-check.webp.webp) |
+| TC-11 | [Detailed E-commerce Requirements](qa-evidence/TC-11-detailed-ecommerce.webp.webp) |
+| TC-12 | [Meaningless Input](qa-evidence/TC-12-meaningless-input.webp.webp) |
 
 
 ## 8. Conclusion
